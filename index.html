@@ -484,9 +484,11 @@
     </p>
     <div class="features">
       <article>
-        <h3>One static binary</h3>
-        <p>Download one file and run it. No runtime, no package manager,
-           no daemon. Go all the way down.</p>
+        <h3>One binary</h3>
+        <p>Download one file and run it, with no runtime and no package
+           manager. <code>terva-min</code> is fully static. The full build on
+           Linux links the glibc loader for its desktop window, so on musl the
+           one-liner installs <code>terva-min</code>.</p>
       </article>
       <article>
         <h3>25+ providers</h3>
@@ -510,17 +512,18 @@
       <article>
         <h3>Terminal <em>and</em> browser</h3>
         <p>Two first-class front ends: the TUI, and <code>terva web</code>, a
-           browser control panel rather than a viewer. Same sessions, same permissions,
+           browser control panel rather than a viewer. <code>terva desktop</code>
+           opens the same panel in a native window. Same sessions, same permissions,
            same event stream; the TUI can even attach to a running
            <code>terva web</code> as a client, so a terminal outlives its
            connection. Plus your editor (over ACP), chat, <code>-p</code> print,
            <code>--json</code>, and a JSON-RPC server to embed it.</p>
       </article>
       <article>
-        <h3>Consolidated &amp; tested</h3>
-        <p>One loop, one event wire, one policy, held as typed contracts
-           rather than parallel reimplementations, with golden and end-to-end
-           harnesses backing every change.</p>
+        <h3>A core that stays small</h3>
+        <p>Every front end runs the same loop, event wire and permission
+           policy. The agent core performs no file, environment or process
+           I/O, and a CI guard fails any change that adds some.</p>
       </article>
     </div>
   </section>
@@ -631,17 +634,24 @@
       sitting, such as an always-on bot, a long job on a server, or an approval that lands
       while you're on your phone.
     </p>
+    <p class="alt-note">
+      <code>terva desktop</code> opens the panel in a native window with its own
+      local server, and closing the window stops that server.
+      <code>--desktop-app talkoot</code> opens it on the Talkoot app instead. The
+      full build includes the command, and <code>terva-min</code> leaves it out. See
+      <a href="https://github.com/terva-sh/terva/blob/release/docs/web.md#native-desktop-window">the desktop window docs</a>.
+    </p>
     <div class="shots">
       <figure class="shot-wide">
         <!-- squeezed to a phone width this is an illegible smudge, so below the
              breakpoint it keeps a readable size and scrolls INSIDE its own box
              (never widening the page; see LAYOUT.md, "the prime directive"). -->
         <div class="scroller">
-          <img src="/assets/terva-web-desktop.webp" width="1700" height="1062"
+          <img src="/assets/terva-web-desktop.webp" width="1700" height="1063"
                loading="lazy" decoding="async"
                alt="The terva web panel on a desktop. An agent session audits a token check: it greps for verifyToken, reads auth.go, edits the == comparison to hmac.Equal, rendered as a diff, then runs go test and reports it green. A pane docked on the right shows the context breakdown: system prompt, tool defs, transcript, total.">
         </div>
-        <figcaption>Tool calls carry their diffs and output. The docked pane is the control surface: usage, settings, RAATI, permissions, chat.</figcaption>
+        <figcaption>Tool calls carry their diffs and output. The docked pane is the control surface: usage, settings, tasks, RAATI, worktrees, permissions, memory, providers and chat.</figcaption>
       </figure>
       <figure class="shot-phone">
         <img src="/assets/terva-web-mobile.webp" width="693" height="1500"
@@ -653,8 +663,8 @@
     <p class="alt-note">
       Loopback by default; it refuses a public bind without an auth mode. Pick a
       token, a forward-auth proxy, a scoped tailnet range, or single sign-on
-      through an OpenID Connect provider, which shipped in v0.137.0 and is
-      configured with a <code>web_oidc</code> block. See
+      through an OpenID Connect provider, configured with a
+      <code>web_oidc</code> block. See
       <a href="https://github.com/terva-sh/terva/blob/release/docs/web.md">the web docs</a>.
     </p>
     <p class="alt-note">
@@ -675,6 +685,40 @@
       member, so a laptop behind NAT can join without an inbound port, a public
       address, or a certificate. See
       <a href="https://github.com/terva-sh/terva/blob/release/docs/fleet.md">the fleet docs</a>.
+    </p>
+  </section>
+
+  <section id="talkoot" aria-labelledby="talkoot-h" class="reveal">
+    <p class="eyebrow">a team, not a session</p>
+    <h2 id="talkoot-h">talkoot</h2>
+    <p class="lead">
+      A talkoot is a persistent team of agents that works in one checkout, with
+      you in the loop. Each member has a role, a persona and limits of its own.
+      Members talk in a shared room and hand work over as tickets, branches,
+      commits and notes. When a decision is yours, a member asks you with a card
+      and waits. A member is a native terva session, or an external harness such
+      as Claude Code that terva drives as a worker. Its authority comes from the
+      team's roster, never from its persona.
+    </p>
+    <p class="alt-note">
+      The daemon runs the team, and <code>terva web</code> serves the Talkoot app
+      where you watch and steer it. It is off until you set
+      <code>talkoot_enabled</code> in your user configuration. A project
+      configuration cannot turn it on, because a cloned repository must not
+      decide what a team may do or spend in your name. See
+      <a href="https://github.com/terva-sh/terva/blob/release/docs/talkoot.md">the talkoot docs</a>.
+    </p>
+    <p class="alt-note">
+      <b>Always on</b> lets the same team go on while you are away. Your chat
+      becomes the coordinator's thread. A member can look at a result again
+      later, and a routine that you approved runs on a schedule. The daemon,
+      not a member, decides when your phone hears from the team: a question, a
+      finished job or a decision that waits for you goes out at once, and the
+      rest waits for a brief at the times you set. Work that no person began
+      never merges. A watcher's command runs confined by the operating system,
+      with the disk read-only outside its own state directory. Each part has its
+      own key, and each is off by default. See
+      <a href="https://github.com/terva-sh/terva/blob/release/docs/always-on.md">the always-on introduction</a>.
     </p>
   </section>
 
@@ -891,9 +935,9 @@
       <dd>
         <pre data-copy="git clone https://github.com/terva-sh/terva
 cd terva
-make build"><code><span class="prompt">$ </span><span class="cmd">git clone https://github.com/terva-sh/terva</span>
+just build"><code><span class="prompt">$ </span><span class="cmd">git clone https://github.com/terva-sh/terva</span>
 <span class="prompt">$ </span><span class="cmd">cd terva</span>
-<span class="prompt">$ </span><span class="cmd">make build</span>        <span class="comment"># produces ./bin/terva</span></code></pre>
+<span class="prompt">$ </span><span class="cmd">just build</span>        <span class="comment"># produces ./bin/terva</span></code></pre>
       </dd>
     </dl>
     <p style="margin-top:1.5rem; font-size:0.92rem;">
@@ -913,6 +957,8 @@ make build"><code><span class="prompt">$ </span><span class="cmd">git clone http
       <li><a href="https://github.com/terva-sh/terva/blob/release/docs/web.md">web</a><span><code>terva web</code>, the browser control panel and Stage</span></li>
       <li><a href="https://github.com/terva-sh/terva/blob/release/docs/serve.md">serve</a><span>the multi-tenant supervisor, one terva per signed-in person</span></li>
       <li><a href="https://github.com/terva-sh/terva/blob/release/docs/fleet.md">fleet</a><span>one browser panel reading daemons on other machines</span></li>
+      <li><a href="https://github.com/terva-sh/terva/blob/release/docs/talkoot.md">talkoot</a><span>a persistent team of agents in one checkout</span></li>
+      <li><a href="https://github.com/terva-sh/terva/blob/release/docs/always-on.md">always on</a><span>chat reach, wakes and approved routines for a team</span></li>
       <li><a href="https://github.com/terva-sh/terva/blob/release/docs/raati.md">raati</a><span>the deliberation panel, where models argue to a verdict</span></li>
       <li><a href="https://github.com/terva-sh/terva/blob/release/docs/models.md">models</a><span>picking models, fallback/rescue, custom catalogs</span></li>
       <li><a href="https://github.com/terva-sh/terva/blob/release/docs/personas.md">personas</a><span>identity, the crew, authoring, swarm dispatch</span></li>
