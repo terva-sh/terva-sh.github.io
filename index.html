@@ -8,19 +8,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Terva: an agent harness</title>
-  <meta name="description" content="Terva is an agent harness in a single static Go binary. It is a coding agent out of the box, open to anything you can wire a tool to, from code to chat, character roleplay, and simulated worlds. 25+ model providers, swappable personas and character cards, guardrails by default, first-class terminal and browser front ends plus editor and chat, extensible in any language. Harness the wildcard.">
+  <meta name="description" content="terva is an agent harness in one Go binary. It ships as a coding agent, and extensions, MCP servers and hooks in any language connect it to other tools. 25+ model providers, approval modes and permission rules, a terminal UI, a browser panel, editor and chat front ends.">
   <link rel="canonical" href="https://terva.sh/">
   <meta name="theme-color" content="#11100E">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://terva.sh/">
   <meta property="og:title" content="Terva: an agent harness">
-  <meta property="og:description" content="A coding agent out of the box, open to anything you can wire a tool to: code, chat, roleplay, or a simulated world. One static binary, 25+ model providers, swappable personas and character cards, guardrails by default, extensible in any language. Harness the wildcard.">
+  <meta property="og:description" content="An agent harness in one Go binary. It ships as a coding agent, and extensions in any language connect it to other tools. 25+ model providers, approval modes and permission rules, a terminal UI and a browser panel.">
   <meta property="og:image" content="https://terva.sh/assets/terva-lockup.png">
   <meta property="og:image:width" content="1364">
   <meta property="og:image:height" content="510">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Terva: an agent harness">
-  <meta name="twitter:description" content="A coding agent out of the box, open to anything you can wire a tool to: code, chat, roleplay, or a simulated world. One static binary, 25+ model providers, swappable personas and character cards, extensible in any language. Harness the wildcard.">
+  <meta name="twitter:description" content="An agent harness in one Go binary. It ships as a coding agent, and extensions in any language connect it to other tools. 25+ model providers, approval modes and permission rules, a terminal UI and a browser panel.">
   <meta name="twitter:image" content="https://terva.sh/assets/terva-lockup.png">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -440,10 +440,10 @@
     <h1 class="visually-hidden">Terva: harness the wildcard</h1>
     <img class="lockup" src="/assets/terva-lockup.svg" alt="Terva: harness the wildcard" width="640" height="239">
     <p class="pitch">
-      An <strong>agent harness</strong> in a single static Go binary, and a
-      coding agent out of the box that is open to anything you can wire a tool to.
-      One hardened core, one harness, many front ends,
-      <strong>guardrails by default</strong>, pluggable in any language.
+      An <strong>agent harness</strong> in one Go binary. It ships as a coding
+      agent. Extensions, MCP servers and hooks, written in any language, connect
+      it to your other tools. Approval modes and permission rules decide what
+      runs without asking you.
     </p>
     <div class="demo" id="demo">
       <div class="dt" aria-label="A recorded terva session">
@@ -457,7 +457,7 @@
           <noscript><p class="dt-fallback">The recording needs JavaScript. The same scene is an animation in the <a href="https://github.com/terva-sh/terva#readme">README</a>.</p></noscript>
         </div>
       </div>
-      <p class="demo-cap">A token compare fixed in constant time. The agent asks before each edit and command; one is refused, one is widened to the session, and a question gets a note. Played at half speed.</p>
+      <p class="demo-cap">The agent makes a token compare run in constant time. It asks before each edit and command. You refuse one, allow one for the rest of the session, and answer a question with a note. Played at half speed.</p>
     </div>
     <div class="get">
       <pre data-copy="curl -fsSL https://terva.sh/install.sh | bash"><code><span class="prompt">$ </span><span class="cmd">curl -fsSL https://terva.sh/install.sh | bash</span><span class="cursor" aria-hidden="true"></span></code></pre>
@@ -475,20 +475,21 @@
 
   <section aria-labelledby="features-h" class="reveal">
     <p class="eyebrow">what it is</p>
-    <h2 id="features-h">one core, wide open</h2>
+    <h2 id="features-h">one core, every front end</h2>
     <p class="lead">
-      One hardened, test-backed agent core holds the loop, the event wire, and
-      one interface to <span data-fact="provider-count">25+ model providers</span>. One harness around it holds the
-      permission policy, sessions and credentials, and projects it through many
-      front ends. Every piece is extensible in any language.
+      The agent core runs the loop and talks to
+      <span data-fact="provider-count">25+ model providers</span> through one
+      interface. The harness around it holds the permission policy, sessions
+      and credentials. The terminal, the browser panel, your editor and chat all
+      connect to that one harness.
     </p>
     <div class="features">
       <article>
         <h3>One binary</h3>
-        <p>Download one file and run it, with no runtime and no package
-           manager. <code>terva-min</code> is fully static. The full build on
-           Linux links the glibc loader for its desktop window, so on musl the
-           one-liner installs <code>terva-min</code>.</p>
+        <p>Download one file and run it. No runtime, no package manager.
+           <code>terva-min</code> is fully static. The full Linux build links
+           glibc for its desktop window, so on musl the one-liner installs
+           <code>terva-min</code>.</p>
       </article>
       <article>
         <h3>25+ providers</h3>
@@ -498,26 +499,27 @@
       </article>
       <article>
         <h3>Guardrails by default</h3>
-        <p>Approval modes from <code>plan</code> to <code>yolo</code> and typed
-           permission rules. Built-in file tools stay scoped to the working
-           directory and side-effecting foreign tools ask first. These are
-           guardrails that steer the agent, not a kernel sandbox.</p>
+        <p>Approval modes run from <code>plan</code> to <code>yolo</code>, and
+           typed permission rules allow or deny single tools. Built-in file
+           tools stay inside the working directory. A foreign tool with side
+           effects asks first. These rules steer the agent. They are not a
+           kernel sandbox.</p>
       </article>
       <article>
         <h3>Operate any tool</h3>
-        <p>Extensions, MCP servers, and hooks in any language, all speaking
-           JSON-RPC over a subprocess, let terva drive services, hardware, or
-           your own systems, and not only files.</p>
+        <p>Extensions, MCP servers and hooks are subprocesses that exchange
+           JSON, so you write them in any language. With them terva drives a
+           service, a device or your own systems.</p>
       </article>
       <article>
         <h3>Terminal <em>and</em> browser</h3>
-        <p>Two first-class front ends: the TUI, and <code>terva web</code>, a
-           browser control panel rather than a viewer. <code>terva desktop</code>
-           opens the same panel in a native window. Same sessions, same permissions,
-           same event stream; the TUI can even attach to a running
-           <code>terva web</code> as a client, so a terminal outlives its
-           connection. Plus your editor (over ACP), chat, <code>-p</code> print,
-           <code>--json</code>, and a JSON-RPC server to embed it.</p>
+        <p>The TUI, and <code>terva web</code>, a browser panel where you drive
+           sessions, approve tool calls and change settings.
+           <code>terva desktop</code> opens that panel in a native window. All of
+           them share sessions, permissions and the event stream.
+           <code>terva attach</code> connects the TUI to a running daemon, so a
+           dropped terminal does not end the session. Also your editor over ACP,
+           chat, <code>-p</code>, <code>--json</code> and a JSON-RPC server.</p>
       </article>
       <article>
         <h3>A core that stays small</h3>
@@ -532,10 +534,10 @@
     <p class="eyebrow">take what you need</p>
     <h2 id="layers-h">three layers, any piece</h2>
     <p class="lead">
-      The logo is the architecture. The wildcard at the centre is the agent
-      core, the shell around it is the harness, and the block beneath is the
-      base, where terva meets the world. Each layer stands on its own, so you
-      can take the whole binary or only the piece you need.
+      The logo draws the three layers. The wildcard in the centre is the agent
+      core. The shell around it is the harness. The block under it is the base:
+      front ends, tools and extensions. Each layer works without the others, so
+      you can use the whole binary or one layer.
     </p>
     <div class="layers">
       <div class="layers-media">
@@ -582,42 +584,43 @@
       <ol class="layer-steps" aria-label="The layers, one step at a time">
         <li data-step="0" class="on">
           <button type="button" aria-controls="layers-stage">the whole of terva</button>
-          <p>One static binary with all three layers in place, wired for software
-             work. Most people start here, and never need to take it apart.</p>
+          <p>One binary with all three layers, set up for coding. Most people
+             use only this.</p>
         </li>
         <li data-step="1">
           <button type="button" aria-controls="layers-stage">the base</button>
-          <p>The footer block. The front ends, which are the terminal, the browser,
-             your editor over ACP, and chat, and the capability from outside the
-             binary: tools, extensions, MCP servers, skills and connectors. Add or
-             swap any of them, in any language, without touching the rest.</p>
+          <p>The block under the logo. The front ends: the terminal, the browser,
+             your editor over ACP, and chat. Also everything that comes from
+             outside the binary: tools, extensions, MCP servers, skills and
+             connectors. Add or replace any of them, in any language, and the
+             other layers do not change.</p>
         </li>
         <li data-step="2">
           <button type="button" aria-controls="layers-stage">the harness</button>
-          <p>The shell. terva's composition and its conventions: configuration,
-             approval modes and permission rules, sessions on disk, credentials,
-             and the daemon every front end talks to. Take it whole from Go with
-             the SDK, or from any language over <code>terva rpc</code>.</p>
+          <p>The shell. Configuration, approval modes and permission rules,
+             sessions on disk, credentials, and the daemon that every front end
+             connects to. Use it from Go with the SDK, or from any language with
+             <code>terva rpc</code>.</p>
         </li>
         <li data-step="3">
           <button type="button" aria-controls="layers-stage">the agent core</button>
-          <p>The wildcard. The loop and the wire: events, tools, the permission
-             gate, compaction and cost, and one interface over every model
-             provider. It reads no file and no environment variable, so your own
-             program can host it with its own conventions.
-             <code>examples/harness</code> is an agent built from the core alone.</p>
+          <p>The wildcard. The agent loop, events, the tool interface, the
+             permission check, compaction, cost, and one interface to every model
+             provider. It reads no file and no environment variable, so your
+             program decides where configuration and sessions live.
+             <code>examples/harness</code> is an agent built on the core alone.</p>
         </li>
         <li data-step="4">
           <button type="button" aria-controls="layers-stage">any piece you want</button>
-          <p>Put terva's core under a harness of your own. Or keep terva's harness
-             and conventions and put another agent at the centre: terva can drive
-             Claude Code as a worker, briefed from your project's
-             <code>AGENTS.md</code>, asking terva for any approval it needs, with
-             its progress on terva's task board. That one is off by default, behind
-             <code>external_workers_enabled</code>. terva can also be the worker
-             under someone else's harness, with <code>terva rpc --portable</code>.
+          <p>Run terva's core under your own harness. Or keep terva's harness and
+             run another agent in the centre: terva drives Claude Code as a
+             worker. The worker reads your project's <code>AGENTS.md</code>, asks
+             terva for approvals, and reports progress on terva's task board. It
+             is off until you set <code>external_workers_enabled</code>. terva can
+             also be the worker under another harness, with
+             <code>terva rpc --portable</code>.
              <a href="https://github.com/terva-sh/terva/blob/release/docs/embedding.md">Embedding terva</a>
-             compares the ways in.</p>
+             compares the options.</p>
         </li>
       </ol>
     </div>
@@ -627,12 +630,11 @@
     <p class="eyebrow">the other front end</p>
     <h2 id="web-h">drive it from a browser</h2>
     <p class="lead">
-      <code>terva web</code> projects the same core over the wire: same sessions,
-      same permissions, same event stream. It's a control panel, not a viewer: you
-      drive the agent, approve its tool calls, and change its settings from it. The
-      terminal is still home; this is for when the agent isn't running where you're
-      sitting, such as an always-on bot, a long job on a server, or an approval that lands
-      while you're on your phone.
+      <code>terva web</code> serves the same sessions, permissions and event
+      stream to a browser. You drive the agent, approve its tool calls and
+      change its settings from it. Use it when the agent runs somewhere else: a
+      bot that stays on, a long job on a server, or an approval that arrives
+      while you are on your phone.
     </p>
     <p class="alt-note">
       <code>terva desktop</code> opens the panel in a native window with its own
@@ -651,7 +653,7 @@
                loading="lazy" decoding="async"
                alt="The terva web panel on a desktop. An agent session audits a token check: it greps for verifyToken, reads auth.go, edits the == comparison to hmac.Equal, rendered as a diff, then runs go test and reports it green. A pane docked on the right shows the context breakdown: system prompt, tool defs, transcript, total.">
         </div>
-        <figcaption>Tool calls carry their diffs and output. The docked pane is the control surface: usage, settings, tasks, RAATI, worktrees, permissions, memory, providers and chat.</figcaption>
+        <figcaption>Each tool call shows its diff and output. The pane on the right has usage, settings, tasks, RAATI, worktrees, permissions, memory, providers and chat.</figcaption>
       </figure>
       <figure class="shot-phone">
         <img src="/assets/terva-web-mobile.webp" width="693" height="1500"
@@ -661,29 +663,26 @@
       </figure>
     </div>
     <p class="alt-note">
-      Loopback by default; it refuses a public bind without an auth mode. Pick a
-      token, a forward-auth proxy, a scoped tailnet range, or single sign-on
-      through an OpenID Connect provider, configured with a
-      <code>web_oidc</code> block. See
+      It listens on loopback by default, and refuses a public address without
+      an auth mode. The modes are a token, a forward-auth proxy, a tailnet
+      address range, and single sign-on through an OpenID Connect provider (a
+      <code>web_oidc</code> block). See
       <a href="https://github.com/terva-sh/terva/blob/release/docs/web.md">the web docs</a>.
     </p>
     <p class="alt-note">
-      <code>terva serve</code> puts a supervisor in front of many daemons, so one
-      host can give every person who signs in their own terva: a separate process
-      with its own <code>TERVA_HOME</code>, its own sessions, its own MCP
-      servers, and its own extensions. It refuses to start without single sign-on
-      or a forward-auth proxy, because a shared token would resolve everyone to
-      the same environment. A per-tenant home is a routing decision rather than a
-      security boundary, so letting a second person in wants
-      <code>--containment systemd</code>, which runs each tenant under a
-      transient uid from a unit template. See
+      <code>terva serve</code> gives each person who signs in to one host their
+      own terva daemon, with its own <code>TERVA_HOME</code>, sessions, MCP
+      servers and extensions. It needs single sign-on or a forward-auth proxy,
+      because with a shared token every person gets the same daemon. A separate
+      home does not isolate one person from another. For that, add
+      <code>--containment systemd</code>, which runs each person's daemon under
+      a temporary uid. See
       <a href="https://github.com/terva-sh/terva/blob/release/docs/serve.md">the serve docs</a>.
     </p>
     <p class="alt-note">
-      A <b>fleet</b> is one browser panel reading the sessions of terva daemons
-      running on other machines. Members dial the hub and the hub never dials a
-      member, so a laptop behind NAT can join without an inbound port, a public
-      address, or a certificate. See
+      A <b>fleet</b> shows the sessions of terva daemons on other machines in one
+      browser panel. Each machine connects out to the hub, so a laptop behind NAT
+      joins with no open port, public address or certificate. See
       <a href="https://github.com/terva-sh/terva/blob/release/docs/fleet.md">the fleet docs</a>.
     </p>
   </section>
@@ -692,32 +691,32 @@
     <p class="eyebrow">a team, not a session</p>
     <h2 id="talkoot-h">talkoot</h2>
     <p class="lead">
-      A talkoot is a persistent team of agents that works in one checkout, with
-      you in the loop. Each member has a role, a persona and limits of its own.
-      Members talk in a shared room and hand work over as tickets, branches,
-      commits and notes. When a decision is yours, a member asks you with a card
-      and waits. A member is a native terva session, or an external harness such
-      as Claude Code that terva drives as a worker. Its authority comes from the
-      team's roster, never from its persona.
+      A talkoot is a team of agents that works in one checkout and keeps going
+      between sessions. Each member has a role, a persona and its own limits.
+      Members post in a shared room and pass work as tickets, branches, commits
+      and notes. When a decision is yours, a member sends you a card and waits
+      for the answer. A member is a terva session, or Claude Code run as a
+      worker. The team's roster sets what each member may do. Its persona does
+      not.
     </p>
     <p class="alt-note">
-      The daemon runs the team, and <code>terva web</code> serves the Talkoot app
-      where you watch and steer it. It is off until you set
+      The daemon runs the team, and you watch it in the Talkoot app that
+      <code>terva web</code> serves. It is off until you set
       <code>talkoot_enabled</code> in your user configuration. A project
-      configuration cannot turn it on, because a cloned repository must not
-      decide what a team may do or spend in your name. See
+      configuration cannot set it, so a repository you clone cannot start a
+      team that spends your money. See
       <a href="https://github.com/terva-sh/terva/blob/release/docs/talkoot.md">the talkoot docs</a>.
     </p>
     <p class="alt-note">
-      <b>Always on</b> lets the same team go on while you are away. Your chat
-      becomes the coordinator's thread. A member can look at a result again
-      later, and a routine that you approved runs on a schedule. The daemon,
-      not a member, decides when your phone hears from the team: a question, a
-      finished job or a decision that waits for you goes out at once, and the
-      rest waits for a brief at the times you set. Work that no person began
-      never merges. A watcher's command runs confined by the operating system,
-      with the disk read-only outside its own state directory. Each part has its
-      own key, and each is off by default. See
+      <b>Always on</b> keeps the team working while you are away. You talk to
+      the coordinator from your chat app. A member can schedule a second look
+      at a result, and a routine you approved runs on a timer. The daemon
+      decides what reaches your phone. A question, a finished job or a
+      decision for you goes out at once. Everything else waits for a summary at
+      the times you set. Work that no person started can never merge. A
+      watcher's command runs in an OS sandbox, and can write only to its own
+      state directory. Each part has its own key, and all are off by default.
+      See
       <a href="https://github.com/terva-sh/terva/blob/release/docs/always-on.md">the always-on introduction</a>.
     </p>
   </section>
@@ -728,10 +727,10 @@
     <div class="split">
       <div class="split-body">
         <p class="lead">
-          A persona is a named identity with a short behavioral <em>charter</em>
-          that focuses the agent on a specialty. Swap the default <b>Mieli</b>
-          for a specialist, write your own, or get them from extensions, and
-          let a coordinator dispatch a whole crew across a problem.
+          A persona is a name and a short set of instructions that points the
+          agent at one job. Replace the default, <b>Mieli</b>, with a
+          specialist, write your own, or install one with an extension. A
+          coordinator can send several personas at one problem.
         </p>
         <ul class="triad">
           <li><span class="who">personas,</span> <b>who</b> is helping</li>
@@ -754,7 +753,7 @@
         </div>
       </div>
     </div>
-    <p class="crew-cap">terva ships <span data-fact="persona-count">seventeen personas</span> out of the box. <b>Mieli</b> takes the day-to-day coding work, and the seven-strong <b>review crew</b> below is built to be dispatched across a problem. RAATI seats three deliberation panelists, YATA-1, KUSANAGI-2 and MAGATAMA-3, who judge a question by truth, by decisiveness and by human impact, and who are convened as a panel rather than one at a time, because a lone panelist is an opinion and not a tally. Five more serve immersive play: <b>Kertoja</b> narrates a scene and voices its cast, <b>Kartoittaja</b> draws a seed several genuinely different ways, <b>Seppä</b> repairs a character card without overwriting its author, <b>Toimittaja</b> folds what a scene established back into a character, and <b>Dramaturgi</b> reads a played session for the lore and threads it has earned. <b>Hautoja</b> recruits for a Talkoot team: it interviews you about one job and proposes a member for you to approve.</p>
+    <p class="crew-cap">terva ships <span data-fact="persona-count">seventeen personas</span>. <b>Mieli</b> does the everyday coding. The seven <b>review crew</b> personas below each review one aspect of a change. RAATI has three panelists, YATA-1, KUSANAGI-2 and MAGATAMA-3, who judge a question by truth, by decisiveness and by human impact. They always sit together, because one panelist gives an opinion and three give a vote. Five serve roleplay: <b>Kertoja</b> narrates a scene and voices its characters, <b>Kartoittaja</b> turns one idea into several different settings, <b>Seppä</b> repairs a character card and keeps the author's text, <b>Toimittaja</b> writes what a scene established back into a character, and <b>Dramaturgi</b> reads a finished session for lore and plot threads. <b>Hautoja</b> builds Talkoot teams: it asks you about one job and proposes a member for you to approve.</p>
     <ul class="crew" aria-label="The built-in review crew">
           <li class="lead-persona"><span class="ico">🧠</span><span><span class="nm">Mieli,</span> <span class="sp">coding collaborator &amp; coordinator</span></span></li>
           <li><span class="ico">🛡️</span><span><span class="nm">Vartija,</span> <span class="sp">security review</span></span></li>
@@ -771,20 +770,20 @@
     <p class="eyebrow">open to anything</p>
     <h2 id="extend-h">extend it, in any language</h2>
     <p class="lead">
-      The harness talks to the outside world over small, versioned JSON
-      protocols, so you teach terva new capabilities without touching its core,
-      in whatever language you like.
+      The harness talks to other programs over small, versioned JSON
+      protocols. You add a capability by writing a program in any language,
+      and the core does not change.
     </p>
     <div class="features">
       <article>
         <h3>Extensions</h3>
-        <p>Separate executables speaking JSON-RPC over a subprocess. None
-           installed by default; opt in with <code>terva ext install</code>.</p>
+        <p>Separate programs that terva runs and talks to over JSON-RPC. None
+           come installed. Add one with <code>terva ext install</code>.</p>
       </article>
       <article>
         <h3>MCP servers</h3>
-        <p>Attach Model Context Protocol servers as tool providers, namespaced
-           and permission-gated like everything else.</p>
+        <p>Add Model Context Protocol servers as tool providers. Their tools get
+           a name prefix and go through the same permission checks.</p>
       </article>
       <article>
         <h3>Hooks</h3>
@@ -793,31 +792,30 @@
       </article>
       <article>
         <h3>Swarm</h3>
-        <p>Fan work out to parallel background subagents from inside a
-           session, each bootable as its own persona.</p>
+        <p>Start sub-agents from a session to work in parallel in the
+           background. Each can run as a different persona.</p>
       </article>
       <article>
         <h3>RAATI</h3>
-        <p>Don't trust one model's first answer. Convene a panel of several
-           models in distinct seats to argue a decision to a recorded verdict
-           you can go back and read.</p>
+        <p>Several models, each in a different role, argue a decision and reach
+           a verdict. terva records the debate so you can read it later.</p>
       </article>
       <article>
         <h3>Skills</h3>
-        <p>Reusable instructions in <code>SKILL.md</code> files, discovered and
-           surfaced to the agent on demand.</p>
+        <p>Instructions in <code>SKILL.md</code> files. terva finds them and
+           loads one when a task needs it.</p>
       </article>
       <article>
         <h3>Chat connectors</h3>
-        <p>Built-in Telegram and Discord bridges let you approve tool calls
-           from chat, with buttons on Discord, and external connectors in any
-           language speak the same versioned protocol.</p>
+        <p>Telegram and Discord are built in, so you can approve tool calls from
+           chat. Discord gets buttons. Connectors for other services use the
+           same versioned protocol, in any language.</p>
       </article>
       <article>
         <h3>Your language, your words</h3>
-        <p>Translate the UI, or override terva's wording <em>and its
-           model-facing prompts</em> in place, key by key. Works in English
-           too, when you just want it to say something else. See
+        <p>Translate the UI, or replace any of terva's text, including the
+           prompts the model reads, one key at a time. This works in English
+           too. See
            <a href="https://github.com/terva-sh/terva/blob/release/docs/localization.md">localization</a>.</p>
       </article>
     </div>
@@ -829,11 +827,11 @@
     <div class="split">
       <div class="split-body">
         <p class="lead">
-          terva ships as a coding agent, but the harness underneath is general.
-          Compose the layers, a <b>persona</b> or <b>character card</b> (who),
-          an <b>extension</b> (what), a <b>connector</b> (where), and
-          <b>lore</b> that surfaces the right context on cue, and point them
-          away from a repo.
+          terva ships as a coding agent, but nothing in the harness assumes
+          code. Combine a <b>persona</b> or <b>character card</b> (who), an
+          <b>extension</b> (what), a <b>connector</b> (where), and <b>lore</b>,
+          text that terva adds to the context when a keyword comes up. Then use
+          them away from a repository.
         </p>
       </div>
       <div class="split-media">
@@ -847,12 +845,11 @@
       </div>
     </div>
     <p class="beyond-note">
-      An extension doesn't have to be a tool. It can be a whole
-      <b style="color:var(--birch)">world</b>, or a bridge to a real one. Its
-      tools become the agent's senses and hands, its state the world's
-      memory, a live context card its awareness of its surroundings. The
-      agent perceives, decides, and acts on the same loop that edits code,
-      pointed at a simulation, a service, or a piece of hardware.
+      An extension can be a whole <b style="color:var(--birch)">world</b>, or
+      a bridge to a real one. Its tools are how the agent looks and acts, its
+      state persists between turns, and a context card tells the agent where it
+      is. The same loop that edits code then runs a simulation, a service or a
+      device.
     </p>
     <ul class="triad triad-wide">
       <li><span class="who">--play,</span> <b>act</b> in a world through its tools</li>
@@ -860,26 +857,23 @@
       <li><span class="who">a connector,</span> <b>play</b> it from a chat thread</li>
     </ul>
     <p class="beyond-cap">
-      The repo ships worked examples. <code>examples/extensions/world</code> is a
-      procedural place an explorer travels through tools (look, travel, gather)
-      with persisted state and a map, and <code>examples/cards</code> holds a
-      SillyTavern character card you can chat as. A <b>--play</b> director can
-      even voice a declared <b>cast</b> of actors, while <b>lore</b> surfaces
-      authored context the moment it's relevant. The
+      The repository has examples. <code>examples/extensions/world</code> is a
+      generated place that an explorer moves through with tools (look, travel,
+      gather), with saved state and a map. <code>examples/cards</code> holds a
+      SillyTavern character card to chat as. A <b>--play</b> director can voice
+      a <b>cast</b> of characters, and <b>lore</b> adds your notes to the
+      context when they apply. The
       <a href="https://github.com/terva-sh/terva/blob/release/docs/personas.md">persona</a>
       and <a href="https://github.com/terva-sh/terva/blob/release/docs/extensions.md">extension</a>
-      docs show how to give an agent a world of your own.
+      docs show how to build your own world.
     </p>
     <p class="beyond-cap">
-      <b>Stage</b> is the browser surface for that play: a second web app served
-      by the same daemon, mounted at <code>/stage/</code> alongside the control
-      panel by <code>--web-stage</code>. It drives a character card or a persona
-      through an immersive conversation or a roleplay rather than a coding
-      session, and it shares the panel's transport, login, and workspace, so
-      immersive sessions sit next to coding ones. It stays off by default while
-      it matures. The
-      <a href="https://github.com/terva-sh/terva/blob/release/docs/web.md">web docs</a>
-      describe what it is made of.
+      <b>Stage</b> is the browser app for roleplay. <code>--web-stage</code>
+      serves it at <code>/stage/</code>, next to the panel. It runs a
+      conversation or a roleplay with a character card or a persona, and it
+      shares the panel's login and sessions. It is off by default because it is
+      still new. See the
+      <a href="https://github.com/terva-sh/terva/blob/release/docs/web.md">web docs</a>.
     </p>
   </section>
 
@@ -907,14 +901,14 @@
       <dt>one-liner for macOS and Linux</dt>
       <dd>
         <pre data-copy="curl -fsSL https://terva.sh/install.sh | bash"><code><span class="prompt">$ </span><span class="cmd">curl -fsSL https://terva.sh/install.sh | bash</span></code></pre>
-        <p>Detects OS and architecture, downloads the latest release, verifies
-           its SHA-256, and drops the binary on your <code>$PATH</code>.</p>
+        <p>Detects your OS and architecture, downloads the latest release,
+           checks its SHA-256, and puts the binary on your <code>$PATH</code>.</p>
       </dd>
       <dt>one-liner for Windows, in PowerShell</dt>
       <dd>
         <pre data-copy="iwr -useb https://terva.sh/install.ps1 | iex"><code><span class="prompt">&gt; </span><span class="cmd">iwr -useb https://terva.sh/install.ps1 | iex</span></code></pre>
-        <p>Drops <code>terva.exe</code> into <code>$HOME\bin</code> and adds it
-           to your user PATH. Open a fresh terminal afterwards.</p>
+        <p>Puts <code>terva.exe</code> in <code>$HOME\bin</code> and adds that
+           to your user PATH. Open a new terminal afterwards.</p>
       </dd>
       <dt>go install</dt>
       <dd>
@@ -924,12 +918,12 @@
       <dd>
         <p>Every <a href="https://github.com/terva-sh/terva/releases">release</a>
            ships archives for <span data-fact="release-platforms">Linux and macOS on amd64 and arm64, and Windows on amd64</span>, plus a <code>checksums.txt</code>. There is no
-           Windows arm64 build. Each platform comes as
-           <code>terva</code> (full, with the desktop window: what the one-liner
-           installs) and <code>terva-min</code> (lean: chat connectors and desktop
-           left out); both unpack the same <code>terva</code> command. On Linux
-           the full build needs glibc, so on musl the one-liner installs
-           <code>terva-min</code>.</p>
+           Windows arm64 build. Each platform has two builds. <code>terva</code>
+           has everything, including the desktop window, and is what the
+           one-liner installs. <code>terva-min</code> leaves out the chat
+           connectors and the desktop window. Both install a command named
+           <code>terva</code>. On Linux the full build needs glibc, so on musl
+           the one-liner installs <code>terva-min</code>.</p>
       </dd>
       <dt>from source</dt>
       <dd>
@@ -941,9 +935,9 @@ just build"><code><span class="prompt">$ </span><span class="cmd">git clone http
       </dd>
     </dl>
     <p style="margin-top:1.5rem; font-size:0.92rem;">
-      Then run <code>terva</code> and type <code>/login</code>. The TUI opens
-      without credentials and walks you through browser-based auth: an API key
-      or a Claude Pro/Max, ChatGPT Plus/Pro, Kimi, or GitHub Copilot
+      Then run <code>terva</code> and type <code>/login</code>. The TUI starts
+      without credentials and logs you in through the browser, with an API key
+      or a Claude Pro/Max, ChatGPT Plus/Pro, Kimi or GitHub Copilot
       subscription.
     </p>
   </section>
@@ -981,15 +975,14 @@ just build"><code><span class="prompt">$ </span><span class="cmd">git clone http
 
   <footer>
     <span class="rule" aria-hidden="true"></span>
-    <p><em>terva</em> is Finnish for pine tar, the traditional preservative
-       and cure-all that sealed boats and kept them seaworthy. Its default
-       persona is <em>Mieli</em> (<em>MYEH-lee</em>), Finnish for
-       &ldquo;mind&rdquo;: a mind in a preserved vessel.</p>
+    <p><em>terva</em> is Finnish for pine tar, which sealed wooden boats. The
+       default persona is <em>Mieli</em> (<em>MYEH-lee</em>), Finnish for
+       "mind".</p>
     <p>terva began in May 2026 as a hard fork of
        <a href="https://github.com/patriceckhart/zot">patriceckhart/zot</a>
-       and has long since gone its own way. zot continues upstream as its own
-       project; terva is not a replacement, successor, or rename. Existing zot
-       installs keep working; see
+       and the two are now separate projects. zot continues upstream. terva
+       does not replace it and is not a rename. Existing zot installs keep
+       working. See
        <a href="https://github.com/terva-sh/terva/blob/release/docs/fork.md">the
        lineage &amp; compat story</a>.</p>
     <p><a href="https://github.com/terva-sh/terva">github.com/terva-sh/terva</a>
