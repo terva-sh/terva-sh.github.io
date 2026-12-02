@@ -498,7 +498,7 @@
            OpenAI-compatible or Anthropic-compatible endpoint.</p>
       </article>
       <article>
-        <h3>Guardrails by default</h3>
+        <h3>Approvals and permissions</h3>
         <p>Approval modes run from <code>plan</code> to <code>yolo</code>, and
            typed permission rules allow or deny single tools. Built-in file
            tools stay inside the working directory. A foreign tool with side
@@ -506,7 +506,7 @@
            kernel sandbox.</p>
       </article>
       <article>
-        <h3>Operate any tool</h3>
+        <h3>Connect any tool</h3>
         <p>Extensions, MCP servers and hooks are subprocesses that exchange
            JSON, so you write them in any language. With them terva drives a
            service, a device or your own systems.</p>
@@ -522,7 +522,7 @@
            chat, <code>-p</code>, <code>--json</code> and a JSON-RPC server.</p>
       </article>
       <article>
-        <h3>A core that stays small</h3>
+        <h3>A core with no I/O</h3>
         <p>Every front end runs the same loop, event wire and permission
            policy. The agent core performs no file, environment or process
            I/O, and a CI guard fails any change that adds some.</p>
@@ -531,8 +531,8 @@
   </section>
 
   <section id="layers" aria-labelledby="layers-h" class="reveal">
-    <p class="eyebrow">take what you need</p>
-    <h2 id="layers-h">three layers, any piece</h2>
+    <p class="eyebrow">architecture</p>
+    <h2 id="layers-h">three layers, each usable alone</h2>
     <p class="lead">
       The logo draws the three layers. The wildcard in the centre is the agent
       core. The shell around it is the harness. The block under it is the base:
@@ -577,13 +577,13 @@
           </svg>
         </div>
         <div class="layers-controls">
-          <span id="layers-now" aria-live="polite">the whole of terva</span>
+          <span id="layers-now" aria-live="polite">the full binary</span>
           <button type="button" id="layers-play" aria-controls="layers-stage">pause</button>
         </div>
       </div>
       <ol class="layer-steps" aria-label="The layers, one step at a time">
         <li data-step="0" class="on">
-          <button type="button" aria-controls="layers-stage">the whole of terva</button>
+          <button type="button" aria-controls="layers-stage">the full binary</button>
           <p>One binary with all three layers, set up for coding. Most people
              use only this.</p>
         </li>
@@ -611,7 +611,7 @@
              <code>examples/harness</code> is an agent built on the core alone.</p>
         </li>
         <li data-step="4">
-          <button type="button" aria-controls="layers-stage">any piece you want</button>
+          <button type="button" aria-controls="layers-stage">mixing the layers</button>
           <p>Run terva's core under your own harness. Or keep terva's harness and
              run another agent in the centre: terva drives Claude Code as a
              worker. The worker reads your project's <code>AGENTS.md</code>, asks
@@ -627,8 +627,8 @@
   </section>
 
   <section id="web" aria-labelledby="web-h" class="reveal">
-    <p class="eyebrow">the other front end</p>
-    <h2 id="web-h">drive it from a browser</h2>
+    <p class="eyebrow">terva web</p>
+    <h2 id="web-h">the browser panel</h2>
     <p class="lead">
       <code>terva web</code> serves the same sessions, permissions and event
       stream to a browser. You drive the agent, approve its tool calls and
@@ -688,7 +688,7 @@
   </section>
 
   <section id="talkoot" aria-labelledby="talkoot-h" class="reveal">
-    <p class="eyebrow">a team, not a session</p>
+    <p class="eyebrow">teams of agents</p>
     <h2 id="talkoot-h">talkoot</h2>
     <p class="lead">
       A talkoot is a team of agents that works in one checkout and keeps going
@@ -722,7 +722,7 @@
   </section>
 
   <section aria-labelledby="personas-h" class="reveal">
-    <p class="eyebrow">who is helping</p>
+    <p class="eyebrow">specialist roles</p>
     <h2 id="personas-h">personas</h2>
     <div class="split">
       <div class="split-body">
@@ -733,7 +733,7 @@
           coordinator can send several personas at one problem.
         </p>
         <ul class="triad">
-          <li><span class="who">personas,</span> <b>who</b> is helping</li>
+          <li><span class="who">personas,</span> <b>who</b> does the work</li>
           <li><span class="who">skills,</span> <b>how</b> to do a task</li>
           <li><span class="who">tools &amp; extensions,</span> <b>what</b> can be done</li>
         </ul>
@@ -767,8 +767,8 @@
   </section>
 
   <section aria-labelledby="extend-h" class="reveal">
-    <p class="eyebrow">open to anything</p>
-    <h2 id="extend-h">extend it, in any language</h2>
+    <p class="eyebrow">extending terva</p>
+    <h2 id="extend-h">add capabilities in any language</h2>
     <p class="lead">
       The harness talks to other programs over small, versioned JSON
       protocols. You add a capability by writing a program in any language,
@@ -812,7 +812,7 @@
            same versioned protocol, in any language.</p>
       </article>
       <article>
-        <h3>Your language, your words</h3>
+        <h3>Translation and wording</h3>
         <p>Translate the UI, or replace any of terva's text, including the
            prompts the model reads, one key at a time. This works in English
            too. See
@@ -822,8 +822,8 @@
   </section>
 
   <section aria-labelledby="beyond-h" class="reveal">
-    <p class="eyebrow">more than code</p>
-    <h2 id="beyond-h">beyond the codebase</h2>
+    <p class="eyebrow">roleplay and simulation</p>
+    <h2 id="beyond-h">uses other than code</h2>
     <div class="split">
       <div class="split-body">
         <p class="lead">
@@ -878,7 +878,7 @@
   </section>
 
   <section aria-labelledby="usage-h" class="reveal">
-    <p class="eyebrow">drive it</p>
+    <p class="eyebrow">commands</p>
     <h2 id="usage-h">usage</h2>
     <div class="term">
       <div class="term-bar">terva</div>
@@ -895,7 +895,7 @@
   </section>
 
   <section id="install" aria-labelledby="install-h" class="reveal">
-    <p class="eyebrow">get it</p>
+    <p class="eyebrow">download</p>
     <h2 id="install-h">install</h2>
     <dl class="install">
       <dt>one-liner for macOS and Linux</dt>
@@ -943,7 +943,7 @@ just build"><code><span class="prompt">$ </span><span class="cmd">git clone http
   </section>
 
   <section aria-labelledby="docs-h" class="reveal">
-    <p class="eyebrow">read more</p>
+    <p class="eyebrow">reference</p>
     <h2 id="docs-h">documentation</h2>
     <ul class="docs">
       <li><a href="https://github.com/terva-sh/terva/blob/release/docs/cli.md">cli</a><span>flags, tools, run modes, the data directory</span></li>
